@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: dellivery-ndr-rescue
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/dellivery_ndr}
+      auto-index-creation: true
+
+app:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-helium}
+  tms:
+    base-url: ${TMS_BASE_URL:https://d2fx6o52qv8n2b.cloudfront.net}
+    api-key: ${TMS_API_KEY:}
+    rate-limit-per-minute: 30
+    timeout-seconds: 7
+  eval:
+    enabled: ${ENABLE_EVAL_ENDPOINTS:true}
+  cors:
+    frontend-origin: ${FRONTEND_ORIGIN:http://localhost:3000}
